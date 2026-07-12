@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: careflow-worker
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: careflow-worker } }
+  template:
+    metadata: { labels: { app.kubernetes.io/name: careflow-worker } }
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/example/careflow-api:replace-at-release
+          command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "--loglevel=INFO"]
+          envFrom: [{ secretRef: { name: careflow-api-runtime } }]
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { cpu: "1", memory: 1Gi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, runAsNonRoot: true }

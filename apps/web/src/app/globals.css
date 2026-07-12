@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 220 24% 97%;
+  --surface: 0 0% 100%;
+  --ink: 222 47% 11%;
+  --muted: 215 16% 47%;
+  --line: 214 23% 91%;
+  --brand: 166 73% 42%;
+  --brand-ink: 0 0% 100%;
+}
+
+* { border-color: hsl(var(--line)); }
+
+body {
+  min-height: 100vh;
+  background: hsl(var(--canvas));
+  color: hsl(var(--ink));
+  font-family: Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: hsl(var(--brand) / 0.2); }

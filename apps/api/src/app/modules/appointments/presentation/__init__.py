@@ -1,0 +1,1 @@
+"""Appointment REST API adapters."""
